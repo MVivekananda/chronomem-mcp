@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" role="img" aria-label="chronomem-mcp terminal demo showing temporal decay and semantic-gated supersession">
+  <defs>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; }
+      .title { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 12px; fill: #8b949e; }
+      .dim { fill: #8b949e; }
+      .fg { fill: #e6edf3; }
+      .green { fill: #3fb950; }
+      .blue { fill: #58a6ff; }
+      .cyan { fill: #79c0ff; }
+      .amber { fill: #d29922; }
+      .red { fill: #f85149; }
+      .bold { font-weight: 600; }
+    </style>
+    <clipPath id="window-clip">
+      <rect x="1" y="1" width="878" height="414" rx="11" ry="11" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer card with crisp border for both light and dark GitHub themes -->
+  <rect x="0.5" y="0.5" width="879" height="415" rx="12" ry="12" fill="#0d1117" stroke="#30363d" stroke-width="1" />
+
+  <g clip-path="url(#window-clip)">
+    <!-- Title bar -->
+    <rect x="0" y="0" width="880" height="38" fill="#161b22" />
+    <line x1="0" y1="38" x2="880" y2="38" stroke="#30363d" stroke-width="1" />
+    <circle cx="22" cy="19" r="5.5" fill="#ff5f56" />
+    <circle cx="40" cy="19" r="5.5" fill="#ffbd2e" />
+    <circle cx="58" cy="19" r="5.5" fill="#27c93f" />
+    <text x="440" y="23" text-anchor="middle" class="title">chronomem-mcp — cross-agent recall (stdio MCP)</text>
+
+    <!-- Step 1: incremental ingest -->
+    <text x="26" y="70" class="mono"><tspan class="green bold">$</tspan><tspan class="fg"> uv run index-and-query --ingest-only</tspan></text>
+    <text x="26" y="92" class="mono dim">Store: ~/.agent-mem/lancedb  |  Pass 1: added=4, skipped=229  (0.4s)</text>
+
+    <!-- Step 2: MCP recall call -->
+    <text x="26" y="128" class="mono"><tspan class="blue bold">mcp&gt;</tspan><tspan class="fg"> recall(</tspan><tspan class="cyan">"store.py architecture decision"</tspan><tspan class="fg">, top_k=</tspan><tspan class="amber">2</tspan><tspan class="fg">)</tspan></text>
+
+    <!-- Hit #1 card -->
+    <rect x="26" y="146" width="828" height="104" rx="6" ry="6" fill="#161b22" stroke="#238636" stroke-width="1" />
+    <text x="42" y="170" class="mono"><tspan class="green bold">#1  claude_code</tspan><tspan class="dim">  |  session=</tspan><tspan class="fg">cc-4f8a21b9</tspan><tspan class="dim">  turn=</tspan><tspan class="fg">7</tspan><tspan class="dim">  |  </tspan><tspan class="fg">2026-12-26T14:22:08Z</tspan></text>
+    <text x="42" y="192" class="mono"><tspan class="dim">raw_score=</tspan><tspan class="fg">0.0323</tspan><tspan class="dim">   final_score=</tspan><tspan class="green bold">0.0315</tspan><tspan class="dim">   superseded=</tspan><tspan class="green bold">false</tspan><tspan class="dim">   file_paths=</tspan><tspan class="cyan">["src/store.py"]</tspan></text>
+    <line x1="42" y1="205" x2="838" y2="205" stroke="#21262d" stroke-width="1" />
+    <text x="42" y="229" class="mono fg">Migrated src/store.py from SQLite to LanceDB with native BM25 FTS + vector index.</text>
+
+    <!-- Hit #2 card -->
+    <rect x="26" y="266" width="828" height="124" rx="6" ry="6" fill="#161b22" stroke="#9e6a03" stroke-width="1" />
+    <text x="42" y="290" class="mono"><tspan class="amber bold">#2  antigravity</tspan><tspan class="dim">  |  session=</tspan><tspan class="fg">ag-9c10e7d2</tspan><tspan class="dim">  turn=</tspan><tspan class="fg">2</tspan><tspan class="dim">  |  </tspan><tspan class="fg">2026-09-14T09:11:42Z</tspan></text>
+    <text x="42" y="312" class="mono"><tspan class="dim">raw_score=</tspan><tspan class="fg">0.0328</tspan><tspan class="dim">   final_score=</tspan><tspan class="red bold">0.0119</tspan><tspan class="dim">   superseded=</tspan><tspan class="amber bold">true</tspan><tspan class="dim">    file_paths=</tspan><tspan class="cyan">["src/store.py"]</tspan></text>
+    <line x1="42" y1="325" x2="838" y2="325" stroke="#21262d" stroke-width="1" />
+    <rect x="42" y="335" width="600" height="22" rx="4" ry="4" fill="#2b2111" stroke="#9e6a03" stroke-width="0.75" />
+    <text x="50" y="350" class="mono amber bold">[SUPERSEDED by cc-4f8a21b9 @ 2026-12-26T14:22:08Z on src/store.py]</text>
+    <text x="42" y="376" class="mono dim">Keep SQLite as the single-file storage backend in src/store.py for now.</text>
+  </g>
+</svg>
