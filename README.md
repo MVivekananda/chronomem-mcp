@@ -1,6 +1,8 @@
-# chronomen-mcp
+# chronomem-mcp
 
-Local-first, cross-agent shared memory MCP server indexing **Claude Code** and **Antigravity** session transcripts into LanceDB with secret redaction, deterministic SHA-256 deduplication, pinned local embeddings (`BAAI/bge-small-en-v1.5`), hybrid vector + BM25 search, and temporal decay + file-level supersession flagging.
+Local-first, cross-agent shared memory MCP server indexing **Claude Code** and **Antigravity** session transcripts into LanceDB with regex + Shannon entropy secret redaction, deterministic SHA-256 deduplication, pinned local embeddings (`BAAI/bge-small-en-v1.5`), hybrid vector + BM25 search, and temporal decay + semantic-gated supersession flagging (threshold `0.72`).
+
+_Note: The `pyproject.toml` package name and CLI entrypoint remain `agent-mem-mcp` (Python module `agent_mem`)._
 
 ## Quickstart
 
@@ -16,7 +18,7 @@ By default, LanceDB data is stored at `~/.agent-mem/lancedb`. Override it with `
 
 ## Exposed MCP Tools (`stdio` transport)
 
-- `recall(query, top_k=5, source_agent=None, temporal_decay=True, flag_superseded=True)` — hybrid vector + BM25 search with RRF reranking, optional temporal decay, and file-path supersession banners (`display_text`, `raw_score`, `final_score`, `superseded`, `superseded_by`).
+- `recall(query, top_k=5, source_agent=None, temporal_decay=True, flag_superseded=True)` — hybrid vector + BM25 search with RRF reranking, optional temporal decay, and semantic-gated file-path supersession banners (cosine similarity threshold `0.72`; returns `display_text`, `raw_score`, `final_score`, `superseded`, `superseded_by`, `source_agent`, `session_id`, `turn_index`, `timestamp`, `file_paths`, `role`, `chunk_id`).
 - `get_turns(session_id, start_turn, end_turn)` — exact verbatim turns in `[start_turn, end_turn]` for provenance drill-down.
 - `ingest_now()` — incrementally ingests local Claude Code and Antigravity transcripts and returns `{"added": int, "skipped": int}`.
 
@@ -25,7 +27,7 @@ By default, LanceDB data is stored at `~/.agent-mem/lancedb`. Override it with `
 CLI:
 
 ```powershell
-claude mcp add agent-mem -- uv --directory /path/to/agent-mem-mcp run agent-mem-mcp
+claude mcp add agent-mem -- uv --directory /path/to/chronomem-mcp run agent-mem-mcp
 ```
 
 Or add to your Claude Code MCP JSON config (`~/.claude.json` or project `.mcp.json`):
@@ -37,7 +39,7 @@ Or add to your Claude Code MCP JSON config (`~/.claude.json` or project `.mcp.js
       "command": "uv",
       "args": [
         "--directory",
-        "/path/to/agent-mem-mcp",
+        "/path/to/chronomem-mcp",
         "run",
         "agent-mem-mcp"
       ]
@@ -57,7 +59,7 @@ Add to `%USERPROFILE%\.gemini\config\mcp_config.json`:
       "command": "uv",
       "args": [
         "--directory",
-        "/path/to/agent-mem-mcp",
+        "/path/to/chronomem-mcp",
         "run",
         "agent-mem-mcp"
       ]
@@ -83,7 +85,7 @@ Replace the `--directory` path with the path where you cloned the repository.
         "hooks": [
           {
             "type": "command",
-            "command": "uv --directory /path/to/agent-mem-mcp run index-and-query --ingest-only --quiet"
+            "command": "uv --directory /path/to/chronomem-mcp run index-and-query --ingest-only --quiet"
           }
         ]
       }

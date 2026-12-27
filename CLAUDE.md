@@ -1,8 +1,8 @@
-# agent-mem-mcp
+# chronomem-mcp
 
 ## Project Purpose
-Local-first FastMCP stdio server indexing Claude Code and Antigravity session transcripts into LanceDB with hybrid search, temporal decay, and supersession flagging.
-Uses zero cloud LLMs: deterministic SHA-256 chunk IDs, secret redaction before write, pinned local embeddings (`fastembed`), and exact provenance drill-down.
+Local-first FastMCP stdio server (package/CLI entrypoint `agent-mem-mcp`, module `agent_mem`) indexing Claude Code and Antigravity session transcripts into LanceDB with hybrid search, temporal decay, and semantic-gated supersession flagging (threshold `0.72`).
+Uses zero cloud LLMs: deterministic SHA-256 chunk IDs, regex + Shannon entropy secret redaction before write, pinned local embeddings (`fastembed`), and exact provenance drill-down.
 
 ## Commands
 ```powershell
@@ -64,7 +64,7 @@ Read:  query -> embed_query + BM25 FTS (top_k*3) -> RRFReranker -> apply_tempora
 
 ## Gotchas & Windows-Specific Notes
 - **`mcp<2` pin**: `mcp` 2.x removed `mcp.server.fastmcp` (renamed to `MCPServer`). Keep `mcp<2` (`1.30.0`) while using `from mcp.server.fastmcp import FastMCP`.
-- **Claude Code log path**: `%USERPROFILE%\.claude\projects\` does not exist on this machine; real logs live under `%USERPROFILE%\.claude-omniroute\projects\`. Always prefer `sessionId` over `session_id` on resumed/forked `assistant` lines.
+- **Claude Code log paths**: `default_claude_project_roots()` checks `$CLAUDE_CONFIG_DIR/projects`, `~/.claude/projects`, and `~/.claude-omniroute/projects`. Always prefer `sessionId` over `session_id` on resumed/forked `assistant` lines.
 - **Antigravity storage**: Readable turns live in `%USERPROFILE%\.gemini\antigravity\conversation_summaries.db` (`conversations_fts`, opened `?mode=ro`). Slice `body.encode("utf-8")` by UTF-8 byte offsets, never `str` indices. Do not bypass read restrictions on `.system_generated\logs\transcript.jsonl`.
 - **Timestamps & paths**: `normalize_utc_timestamp()` truncates >6 fractional digits and scales epoch nanoseconds. `normalize_file_path()` converts `\`→`/`, strips `./`, collapses `//`, and lowercases; table-wide newer-ref query slices `timestamp[:19]`.
 - **LanceDB 0.42 FTS API**: Use `table.create_index("text", config=FTS(), replace=True)` (`create_fts_index` is deprecated) and `.where(..., prefilter=True)` on hybrid search.
