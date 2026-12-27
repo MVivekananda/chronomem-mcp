@@ -1,4 +1,4 @@
-# agent-mem-mcp
+# chronomen-mcp
 
 Local-first, cross-agent shared memory MCP server indexing **Claude Code** and **Antigravity** session transcripts into LanceDB with secret redaction, deterministic SHA-256 deduplication, pinned local embeddings (`BAAI/bge-small-en-v1.5`), hybrid vector + BM25 search, and temporal decay + file-level supersession flagging.
 
