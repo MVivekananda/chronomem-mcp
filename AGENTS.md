@@ -30,7 +30,7 @@ uv run agent-mem-mcp
 ```
 
 ## Architecture & Data Flow
-Modules under `src/agent_mem/` (plus root `eval_temporal.py`):
+Modules under `agent_mem/` (plus root `eval_temporal.py`):
 - `models.py` — `MemoryChunk` (Pydantic), `compute_chunk_id`, `normalize_utc_timestamp`, `extract_file_paths`.
 - `redactor.py` — `REDACTED` (`"[REDACTED]"`), `ENTROPY_MIN_LENGTH` (`20`), `ENTROPY_THRESHOLD` (`4.2`), `redact_text` (regex + contextual Shannon entropy).
 - `parsers/claude_code.py` — `default_claude_project_roots`, `list_latest_claude_sessions`, `parse_claude_code_jsonl`.
